@@ -32,7 +32,7 @@ const GAMES = [
     coverUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg",
     heroUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/library_hero.jpg",
     logoUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/logo.png",
-    videoUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/2032899/movie480.webm",
+    videoUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/2035420/movie480.webm",
     tags: ["Action", "Open World", "Multiplayer"],
     publisher: "Rockstar Games",
     rating: 4.7,
@@ -529,7 +529,7 @@ function GameBackground({ game }: { game: typeof GAMES[0] }) {
         <video
           key={game.videoUrl}
           autoPlay muted loop playsInline
-          className="absolute inset-0 w-full h-full object-cover object-top"
+          className="absolute inset-0 w-full h-full object-cover object-center"
           onCanPlay={handleVideoCanPlay}
           onError={handleVideoError}
         >

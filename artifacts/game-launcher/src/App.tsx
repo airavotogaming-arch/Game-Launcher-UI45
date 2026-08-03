@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import GamesPage from './pages/GamesPage';
 import AppsPage from './pages/AppsPage';
+import FoodPage from './pages/FoodPage';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Play, Star, ChevronDown, ChevronRight,
@@ -582,7 +583,7 @@ function Launcher() {
   const [isFavorited, setIsFavorited] = useState(false);
   const [showDiscover, setShowDiscover] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
-  const [activePage, setActivePage] = useState<'home' | 'games' | 'apps'>('home');
+  const [activePage, setActivePage] = useState<'home' | 'games' | 'apps' | 'food'>('home');
   const { toast } = useToast();
 
   const handlePlay = () => {
@@ -628,13 +629,25 @@ function Launcher() {
           </button>
 
           <div className="bg-black/60 backdrop-blur-xl border border-white/10 rounded-full py-5 flex flex-col items-center gap-6 shadow-xl">
-            <button className="text-white hover:text-white transition-colors hover:scale-110">
+            <button
+              onClick={() => setActivePage('food')}
+              className={`transition-colors hover:scale-110 ${activePage === 'food' ? 'text-orange-400' : 'text-white/40 hover:text-white'}`}
+              title="Food"
+            >
               <UtensilsCrossed className="w-5 h-5" />
             </button>
-            <button className="text-white/40 hover:text-white transition-colors hover:scale-110">
+            <button
+              onClick={() => setActivePage('apps')}
+              className={`transition-colors hover:scale-110 ${activePage === 'apps' ? 'text-white' : 'text-white/40 hover:text-white'}`}
+              title="Apps"
+            >
               <AppWindow className="w-5 h-5" />
             </button>
-            <button className="text-white/40 hover:text-white transition-colors hover:scale-110">
+            <button
+              onClick={() => setActivePage('games')}
+              className={`transition-colors hover:scale-110 ${activePage === 'games' ? 'text-white' : 'text-white/40 hover:text-white'}`}
+              title="Games"
+            >
               <Gamepad2 className="w-5 h-5" />
             </button>
           </div>
@@ -835,6 +848,32 @@ function Launcher() {
         </div>
 
       </div>
+
+      {/* --- PAGES --- */}
+      <AnimatePresence>
+        {activePage === 'games' && (
+          <GamesPage
+            key="games"
+            onBack={() => setActivePage('home')}
+            onSelectGame={(game) => { handleSelect(game); setActivePage('home'); }}
+            onNavigate={setActivePage}
+          />
+        )}
+        {activePage === 'apps' && (
+          <AppsPage
+            key="apps"
+            onBack={() => setActivePage('home')}
+            onNavigate={setActivePage}
+          />
+        )}
+        {activePage === 'food' && (
+          <FoodPage
+            key="food"
+            onBack={() => setActivePage('home')}
+            onNavigate={setActivePage}
+          />
+        )}
+      </AnimatePresence>
 
       {/* --- MODALS --- */}
       <AnimatePresence>

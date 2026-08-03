@@ -524,12 +524,23 @@ function GameBackground({ game }: { game: typeof GAMES[0] }) {
 
   return (
     <div className="absolute inset-0 w-full h-full">
-      {/* Layer 1 (bottom): video — loads and plays immediately */}
+      {/* Layer 1 (bottom): video — loads and plays immediately.
+          Uses min-width/min-height + translate instead of object-fit:cover
+          so it truly fills any container aspect ratio with no black bars. */}
       {game.videoUrl && (
         <video
           key={game.videoUrl}
           autoPlay muted loop playsInline
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          style={{
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            minWidth: '100%',
+            minHeight: '100%',
+            width: 'auto',
+            height: 'auto',
+            transform: 'translate(-50%, -50%)',
+          }}
           onCanPlay={handleVideoCanPlay}
           onError={handleVideoError}
         >

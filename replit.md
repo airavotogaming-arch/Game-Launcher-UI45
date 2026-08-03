@@ -1,6 +1,6 @@
-# [Project name]
+# Game Launcher
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A cinematic game launcher UI with a React frontend and Express API backend, backed by PostgreSQL.
 
 ## Run & Operate
 

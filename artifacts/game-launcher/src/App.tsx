@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import GamesPage from './pages/GamesPage';
+import AppsPage from './pages/AppsPage';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Play, Star, ChevronDown, ChevronRight,
@@ -580,6 +582,7 @@ function Launcher() {
   const [isFavorited, setIsFavorited] = useState(false);
   const [showDiscover, setShowDiscover] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [activePage, setActivePage] = useState<'home' | 'games' | 'apps'>('home');
   const { toast } = useToast();
 
   const handlePlay = () => {

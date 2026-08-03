@@ -635,7 +635,7 @@ function Launcher() {
             </div>
           </button>
 
-          <div className="bg-black/60 backdrop-blur-xl border border-white/10 rounded-full py-5 flex flex-col items-center gap-6 shadow-xl">
+          <div className="bg-black/60 backdrop-blur-xl border border-white/10 rounded-full py-3 flex flex-col items-center gap-4 shadow-xl overflow-hidden">
             <button
               onClick={() => setActivePage('food')}
               className={`transition-colors hover:scale-110 ${activePage === 'food' ? 'text-orange-400' : 'text-white/40 hover:text-white'}`}
@@ -675,6 +675,17 @@ function Launcher() {
                 <div className="w-full bg-white/50 rounded-full" style={{ height: '72%' }} />
               </div>
             </div>
+
+          </div>
+
+          {/* Clock pill */}
+          <div className="bg-black/60 backdrop-blur-xl border border-white/10 rounded-full px-2 py-2 flex flex-col items-center gap-0.5 shadow-xl cursor-default">
+            <span className="text-white text-[10px] font-semibold tabular-nums leading-none">
+              {now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })}
+            </span>
+            <span className="text-white/40 text-[9px] leading-none">
+              {now.toLocaleDateString([], { month: 'short', day: 'numeric' })}
+            </span>
           </div>
 
           <button

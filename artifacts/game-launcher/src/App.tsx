@@ -7,7 +7,8 @@ import {
   Play, Star, ChevronDown, ChevronRight,
   Users, ArrowUpRight, Settings, X, Search, Gamepad2, Bell, Shield,
   UtensilsCrossed, AppWindow,
-  Monitor, Volume2, Wifi, HardDrive, Sliders
+  Monitor, Volume2, Wifi, HardDrive, Sliders,
+  BatteryMedium, Signal, Bluetooth
 } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from '@/components/ui/tooltip';
 import { Toaster } from '@/components/ui/toaster';
@@ -584,7 +585,13 @@ function Launcher() {
   const [showDiscover, setShowDiscover] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [activePage, setActivePage] = useState<'home' | 'games' | 'apps' | 'food'>('home');
+  const [now, setNow] = useState(new Date());
   const { toast } = useToast();
+
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
 
   const handlePlay = () => {
     toast({ title: "Launching game...", description: `Starting ${activeGame.title}. Please wait.` });
@@ -733,6 +740,55 @@ function Launcher() {
 
         {/* RIGHT PANEL */}
         <div className="w-[340px] flex flex-col gap-6 z-30 shrink-0">
+
+          {/* System Status Bar */}
+          <div className="flex items-center justify-between bg-black/50 backdrop-blur-xl border border-white/10 rounded-2xl px-4 py-2.5 shadow-xl">
+            {/* Left: connectivity icons */}
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1.5 text-white/70 hover:text-white transition-colors cursor-default">
+                <Wifi className="w-4 h-4" />
+                <div className="flex gap-[2px] items-end h-3">
+                  <div className="w-[3px] h-1 rounded-sm bg-current" />
+                  <div className="w-[3px] h-1.5 rounded-sm bg-current" />
+                  <div className="w-[3px] h-2 rounded-sm bg-current" />
+                  <div className="w-[3px] h-3 rounded-sm bg-current" />
+                </div>
+              </div>
+              <div className="w-px h-4 bg-white/15" />
+              <div className="flex items-center gap-1.5 text-white/70 hover:text-white transition-colors cursor-default">
+                <Signal className="w-4 h-4" />
+                <span className="text-[10px] font-medium text-white/50">5G</span>
+              </div>
+              <div className="w-px h-4 bg-white/15" />
+              <div className="text-white/40 hover:text-white/70 transition-colors cursor-default">
+                <Bluetooth className="w-3.5 h-3.5" />
+              </div>
+              <div className="w-px h-4 bg-white/15" />
+              <div className="flex items-center gap-1.5 text-white/70 hover:text-white transition-colors cursor-default">
+                <Volume2 className="w-3.5 h-3.5" />
+                <div className="w-12 h-1 bg-white/15 rounded-full overflow-hidden">
+                  <div className="h-full bg-white/60 rounded-full" style={{ width: '72%' }} />
+                </div>
+              </div>
+            </div>
+
+            {/* Right: battery + clock */}
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1.5 text-white/70 cursor-default">
+                <BatteryMedium className="w-4 h-4" />
+                <span className="text-[11px] font-medium text-white/60">74%</span>
+              </div>
+              <div className="w-px h-4 bg-white/15" />
+              <div className="flex flex-col items-end leading-none">
+                <span className="text-white text-[13px] font-semibold tabular-nums">
+                  {now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                </span>
+                <span className="text-white/45 text-[10px] mt-0.5">
+                  {now.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' })}
+                </span>
+              </div>
+            </div>
+          </div>
 
           {/* Top bar */}
           <div className="flex items-center justify-end gap-3 h-12">

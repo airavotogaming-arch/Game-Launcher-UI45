@@ -26,6 +26,8 @@ const GAMES = [
     description: "An open-world, action-adventure RPG set in the megalopolis of Night City, where you play as a mercenary outlaw chasing immortality.",
     coverUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg",
     heroUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_hero.jpg",
+    logoUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/logo.png",
+    videoUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/257081132/movie480_vp9.webm",
     tags: ["RPG", "Open World", "Cyberpunk"],
     publisher: "CD PROJEKT RED",
     rating: 4.8,
@@ -37,6 +39,8 @@ const GAMES = [
     description: "Rise, Tarnished, and be guided by grace to brandish the power of the Elden Ring.",
     coverUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg",
     heroUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/library_hero.jpg",
+    logoUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/logo.png",
+    videoUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/256875461/movie480_vp9.webm",
     tags: ["Action RPG", "Soulslike", "Dark Fantasy"],
     publisher: "BANDAI NAMCO",
     rating: 4.9,
@@ -48,6 +52,8 @@ const GAMES = [
     description: "A story-driven, open world RPG set in a visually stunning fantasy universe full of meaningful choices.",
     coverUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/header.jpg",
     heroUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/library_hero.jpg",
+    logoUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/logo.png",
+    videoUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/256927226/movie480_vp9.webm",
     tags: ["RPG", "Open World", "Story Rich"],
     publisher: "CD PROJEKT RED",
     rating: 4.9,
@@ -59,6 +65,8 @@ const GAMES = [
     description: "America, 1899. An outlaw on the run must navigate a rapidly changing world.",
     coverUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
     heroUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/library_hero.jpg",
+    logoUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/logo.png",
+    videoUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/256767979/movie480_vp9.webm",
     tags: ["Western", "Open World", "Story Rich"],
     publisher: "Rockstar Games",
     rating: 4.8,
@@ -70,6 +78,8 @@ const GAMES = [
     description: "Defy the god of the dead as you hack and slash out of the Underworld in this rogue-like dungeon crawler.",
     coverUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/1145360/header.jpg",
     heroUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/1145360/library_hero.jpg",
+    logoUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/1145360/logo.png",
+    videoUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/256801252/movie480_vp9.webm",
     tags: ["Rogue-lite", "Hack and Slash", "Action"],
     publisher: "Supergiant Games",
     rating: 4.9,
@@ -81,6 +91,8 @@ const GAMES = [
     description: "The world's most popular tactical shooter gets a full upgrade with Source 2.",
     coverUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg",
     heroUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/730/library_hero.jpg",
+    logoUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/730/logo.png",
+    videoUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/256972298/movie480_vp9.webm",
     tags: ["FPS", "Competitive", "Tactical"],
     publisher: "Valve",
     rating: 4.5,
@@ -139,18 +151,35 @@ function Launcher() {
   return (
     <div className="relative w-full h-full overflow-hidden bg-[#0d0f14] isolate">
       
-      {/* --- BACKGROUND HERO --- */}
+      {/* --- BACKGROUND HERO (video + image fallback) --- */}
       <AnimatePresence mode="wait">
-        <motion.img 
+        <motion.div
           key={activeGame.id}
-          initial={{ opacity: 0, scale: 1.05 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.2 } }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0, transition: { duration: 0.25 } }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          src={activeGame.heroUrl}
-          className="absolute inset-0 w-full h-full object-cover object-top"
-          alt={activeGame.title}
-        />
+          className="absolute inset-0 w-full h-full"
+        >
+          <video
+            key={activeGame.videoUrl}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover object-top"
+            poster={activeGame.heroUrl}
+            onError={(e) => { (e.currentTarget as HTMLVideoElement).style.display = 'none'; }}
+          >
+            <source src={activeGame.videoUrl} type="video/webm" />
+          </video>
+          {/* Fallback image shown behind video while it loads */}
+          <img
+            src={activeGame.heroUrl}
+            className="absolute inset-0 w-full h-full object-cover object-top -z-10"
+            alt={activeGame.title}
+          />
+        </motion.div>
       </AnimatePresence>
 
       {/* Gradients to fade left and bottom, blending into right side */}
@@ -214,7 +243,18 @@ function Launcher() {
                  exit={{ opacity: 0, y: -20, transition: { duration: 0.2 } }}
                  transition={{ duration: 0.5, delay: 0.1 }}
                >
-                 <h1 className="font-display text-[5rem] sm:text-[6rem] font-bold tracking-tight text-white mb-4 leading-[0.9] uppercase drop-shadow-2xl">
+                 <img
+                   src={activeGame.logoUrl}
+                   alt={activeGame.title}
+                   className="max-w-[340px] max-h-[160px] w-auto h-auto object-contain object-left mb-4 drop-shadow-2xl"
+                   onError={(e) => {
+                     const img = e.currentTarget as HTMLImageElement;
+                     img.style.display = 'none';
+                     const fallback = img.nextElementSibling as HTMLElement;
+                     if (fallback) fallback.style.display = 'block';
+                   }}
+                 />
+                 <h1 className="font-display text-[5rem] sm:text-[6rem] font-bold tracking-tight text-white mb-4 leading-[0.9] uppercase drop-shadow-2xl" style={{display:'none'}}>
                    {activeGame.title}
                  </h1>
                  <p className="text-white/80 text-base leading-relaxed mb-8 drop-shadow-md">

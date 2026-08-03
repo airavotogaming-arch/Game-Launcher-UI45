@@ -116,7 +116,7 @@ function getBadgeStyle(badge: string) {
 export default function App() {
   return (
     <TooltipProvider delayDuration={150}>
-      <div className="min-h-[100dvh] w-full flex items-center justify-center p-4 sm:p-8 bg-[#07080a]">
+      <div className="w-screen h-screen overflow-hidden bg-[#0d0f14]">
         <Launcher />
       </div>
       <Toaster />
@@ -137,7 +137,7 @@ function Launcher() {
   };
 
   return (
-    <div className="relative w-full max-w-[1240px] aspect-[16/10] max-h-[850px] rounded-[32px] overflow-hidden bg-[#0d0f14] shadow-[0_0_80px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/10 isolate">
+    <div className="relative w-full h-full overflow-hidden bg-[#0d0f14] isolate">
       
       {/* --- BACKGROUND HERO --- */}
       <AnimatePresence mode="wait">

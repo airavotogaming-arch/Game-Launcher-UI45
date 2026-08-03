@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Play, Star, ChevronDown, ChevronRight, LayoutGrid, List, Columns,
@@ -44,8 +44,8 @@ const GAMES = [
     description: "A 5v5 character-based tactical shooter set in the near future. Precise gunplay meets unique agent abilities in a fierce competition.",
     coverUrl: "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game-pro/b0807e131a84b2227f39f5ee7f99d93b-576x324.jpg",
     heroUrl: "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game-pro/dc39ec90bba7a19df2f2bade0dfdabf1e6c3e289-3840x2160.jpg",
-    logoUrl: "https://www.riotgames.com/darkroom/1440/d0807e131a84b2227f39f5ee7f99d93b:60cb9f5dbfbb88e56c1f81c0c97c8e8d/val-logotype-offwhite.png",
-    videoUrl: "",
+    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Valorant_logo_-_pink_color_version.svg/512px-Valorant_logo_-_pink_color_version.svg.png",
+    videoUrl: "https://cmsassets.rgpub.io/sanity/files/dsfx7636/news_live/74d9d9fd8664d1c431b4b82d007f968eacb3e8b4.mp4?accountingTag=VAL",
     tags: ["FPS", "Tactical", "Hero Shooter"],
     publisher: "Riot Games",
     rating: 4.6,
@@ -488,6 +488,68 @@ function SettingToggle({ label, sub, checked, onToggle }: { label: string; sub: 
   );
 }
 
+// --- GAME BACKGROUND (thumbnail → video transition) ---
+// Video plays at the bottom layer immediately.
+// Hero thumbnail sits on top as an overlay, stays for 5 seconds, then fades out
+// to reveal the video — but ONLY if the video actually loaded successfully.
+// If the video fails or is absent, the thumbnail stays permanently.
+function GameBackground({ game }: { game: typeof GAMES[0] }) {
+  const [thumbnailVisible, setThumbnailVisible] = useState(true);
+  const [videoLoaded, setVideoLoaded] = useState(false);
+  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Reset on game change (component remounts via parent key, but be safe)
+  useEffect(() => {
+    setThumbnailVisible(true);
+    setVideoLoaded(false);
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, [game.id]);
+
+  // Start the 5s countdown only once the video can actually play
+  const handleVideoCanPlay = () => {
+    if (videoLoaded) return;
+    setVideoLoaded(true);
+    timerRef.current = setTimeout(() => setThumbnailVisible(false), 5000);
+  };
+
+  const handleVideoError = () => {
+    // Video failed — keep thumbnail visible forever
+    if (timerRef.current) clearTimeout(timerRef.current);
+  };
+
+  // Detect video MIME type: use mp4 for .mp4 URLs, webm for .webm
+  const videoType = game.videoUrl.includes('.mp4') ? 'video/mp4' : 'video/webm';
+
+  return (
+    <div className="absolute inset-0 w-full h-full">
+      {/* Layer 1 (bottom): video — loads and plays immediately */}
+      {game.videoUrl && (
+        <video
+          key={game.videoUrl}
+          autoPlay muted loop playsInline
+          className="absolute inset-0 w-full h-full object-cover object-top"
+          onCanPlay={handleVideoCanPlay}
+          onError={handleVideoError}
+        >
+          <source src={game.videoUrl} type={videoType} />
+        </video>
+      )}
+      {/* Layer 2 (top): hero thumbnail — starts visible, fades out after 5s once video loads */}
+      <motion.img
+        src={game.heroUrl}
+        alt={game.title}
+        className="absolute inset-0 w-full h-full object-cover object-top"
+        initial={{ opacity: 1 }}
+        animate={{ opacity: thumbnailVisible ? 1 : 0 }}
+        transition={{ duration: 1.5, ease: 'easeInOut' }}
+        onError={(e) => { (e.currentTarget as HTMLImageElement).src = game.coverUrl; }}
+      />
+    </div>
+  );
+}
+
 // --- APP SHELL ---
 export default function App() {
   return (
@@ -520,7 +582,7 @@ function Launcher() {
   return (
     <div className="relative w-full h-full overflow-hidden bg-[#0d0f14] isolate">
 
-      {/* --- BACKGROUND HERO (video + image fallback) --- */}
+      {/* --- BACKGROUND HERO (video + thumbnail overlay) --- */}
       <AnimatePresence mode="wait">
         <motion.div
           key={activeGame.id}
@@ -530,23 +592,7 @@ function Launcher() {
           transition={{ duration: 0.6, ease: 'easeOut' }}
           className="absolute inset-0 w-full h-full"
         >
-          {activeGame.videoUrl ? (
-            <video
-              key={activeGame.videoUrl}
-              autoPlay muted loop playsInline
-              className="absolute inset-0 w-full h-full object-cover object-top"
-              poster={activeGame.heroUrl}
-              onError={(e) => { (e.currentTarget as HTMLVideoElement).style.display = 'none'; }}
-            >
-              <source src={activeGame.videoUrl} type="video/webm" />
-            </video>
-          ) : null}
-          <img
-            src={activeGame.heroUrl}
-            className={`absolute inset-0 w-full h-full object-cover object-top ${activeGame.videoUrl ? '-z-10' : ''}`}
-            alt={activeGame.title}
-            onError={(e) => { (e.currentTarget as HTMLImageElement).src = activeGame.coverUrl; }}
-          />
+          <GameBackground game={activeGame} />
         </motion.div>
       </AnimatePresence>
 

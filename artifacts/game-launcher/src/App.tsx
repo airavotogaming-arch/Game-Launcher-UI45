@@ -32,7 +32,7 @@ const GAMES = [
     coverUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg",
     heroUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/library_hero.jpg",
     logoUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/logo.png",
-    videoUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/257083901/movie480_vp9.webm",
+    videoUrl: "https://cdn.cloudflare.steamstatic.com/steam/apps/2032899/movie480.webm",
     tags: ["Action", "Open World", "Multiplayer"],
     publisher: "Rockstar Games",
     rating: 4.7,

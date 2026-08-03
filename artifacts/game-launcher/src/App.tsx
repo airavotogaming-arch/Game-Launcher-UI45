@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  Play, Star, ChevronDown, ChevronRight, LayoutGrid, List, Columns,
+  Play, Star, ChevronDown, ChevronRight,
   Users, ArrowUpRight, Settings, X, Search, Gamepad2, Bell, Shield,
+  UtensilsCrossed, AppWindow,
   Monitor, Volume2, Wifi, HardDrive, Sliders
 } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from '@/components/ui/tooltip';
@@ -625,13 +626,13 @@ function Launcher() {
 
           <div className="bg-black/60 backdrop-blur-xl border border-white/10 rounded-full py-5 flex flex-col items-center gap-6 shadow-xl">
             <button className="text-white hover:text-white transition-colors hover:scale-110">
-              <LayoutGrid className="w-5 h-5" />
+              <UtensilsCrossed className="w-5 h-5" />
             </button>
             <button className="text-white/40 hover:text-white transition-colors hover:scale-110">
-              <List className="w-5 h-5" />
+              <AppWindow className="w-5 h-5" />
             </button>
             <button className="text-white/40 hover:text-white transition-colors hover:scale-110">
-              <Columns className="w-5 h-5" />
+              <Gamepad2 className="w-5 h-5" />
             </button>
           </div>
 

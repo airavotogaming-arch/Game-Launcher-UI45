@@ -657,6 +657,24 @@ function Launcher() {
             >
               <Gamepad2 className="w-5 h-5" />
             </button>
+
+            <div className="w-6 h-px bg-white/10" />
+
+            <div className="flex flex-col items-center gap-1 cursor-default" title="WiFi — Connected">
+              <Wifi className="w-4 h-4 text-white/50" />
+              <div className="flex gap-[2px] items-end h-2">
+                <div className="w-[2px] h-1 rounded-sm bg-white/40" />
+                <div className="w-[2px] h-1.5 rounded-sm bg-white/40" />
+                <div className="w-[2px] h-2 rounded-sm bg-white/40" />
+              </div>
+            </div>
+
+            <div className="flex flex-col items-center gap-1 cursor-default" title="Volume — 72%">
+              <Volume2 className="w-4 h-4 text-white/50" />
+              <div className="w-1 h-8 bg-white/10 rounded-full overflow-hidden flex flex-col-reverse">
+                <div className="w-full bg-white/50 rounded-full" style={{ height: '72%' }} />
+              </div>
+            </div>
           </div>
 
           <button

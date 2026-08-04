@@ -834,16 +834,19 @@ function Launcher() {
               </button>
             </div>
 
-            <div className="bg-black/60 backdrop-blur-xl border border-white/10 rounded-full pl-1.5 pr-4 py-1.5 flex items-center gap-3 shadow-xl cursor-pointer hover:bg-black/80 transition-colors">
+            <div className="bg-black/60 backdrop-blur-xl border border-white/10 rounded-full pl-1.5 pr-3 py-1.5 flex items-center gap-2.5 shadow-xl cursor-pointer hover:bg-black/80 transition-colors">
               <div className="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0" style={{ backgroundColor: USER.avatarColor }}>
                 WP
               </div>
               <div className="flex flex-col">
                 <span className="text-white text-[13px] font-medium leading-none mb-1 whitespace-nowrap">{USER.name}</span>
-                <span className="text-white/50 text-[10px] leading-none flex items-center gap-1.5 whitespace-nowrap">
-                  <div className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse" /> {USER.clan}
+                <span className="text-white/50 text-[10px] leading-none flex items-center gap-2 whitespace-nowrap">
+                  <span>{now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                  <span className="text-white/25">·</span>
+                  <span>PC 1</span>
                 </span>
               </div>
+              <ChevronDown className="w-3.5 h-3.5 text-white/40 shrink-0" />
             </div>
           </div>
 

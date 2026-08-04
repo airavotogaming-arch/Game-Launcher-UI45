@@ -910,8 +910,8 @@ function Launcher() {
               </button>
             </div>
 
-            {/* Ad carousel — 4:5, fixed width */}
-            <div className="relative w-[130px] shrink-0 rounded-2xl overflow-hidden border border-white/10 shadow-xl self-start" style={{ aspectRatio: '4/5' }}>
+            {/* Ad carousel — 4:5, fills remaining width */}
+            <div className="relative flex-1 rounded-2xl overflow-hidden border border-white/10 shadow-xl self-start" style={{ aspectRatio: '4/5' }}>
               <AnimatePresence mode="wait">
                 {SPONSORED_ADS.map((ad, i) => i === activeAdIdx && (
                   <motion.div

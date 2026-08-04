@@ -626,12 +626,27 @@ function Launcher() {
   const [showSettings, setShowSettings] = useState(false);
   const [activePage, setActivePage] = useState<'home' | 'games' | 'apps' | 'food'>('home');
   const [now, setNow] = useState(new Date());
+  const [sessionSecsLeft, setSessionSecsLeft] = useState(3600);
   const { toast } = useToast();
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(id);
   }, []);
+
+  useEffect(() => {
+    const id = setInterval(() => setSessionSecsLeft(s => Math.max(0, s - 1)), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  const sessionLabel = (() => {
+    const h = Math.floor(sessionSecsLeft / 3600);
+    const m = Math.floor((sessionSecsLeft % 3600) / 60);
+    const s = sessionSecsLeft % 60;
+    if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  })();
+  const sessionUrgent = sessionSecsLeft <= 300; // last 5 min
 
   const handlePlay = () => {
     toast({ title: "Launching game...", description: `Starting ${activeGame.title}. Please wait.` });
@@ -840,8 +855,8 @@ function Launcher() {
               </div>
               <div className="flex flex-col">
                 <span className="text-white text-[13px] font-medium leading-none mb-1 whitespace-nowrap">{USER.name}</span>
-                <span className="text-white/50 text-[10px] leading-none flex items-center gap-2 whitespace-nowrap">
-                  <span>{now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                <span className={`text-[10px] leading-none flex items-center gap-2 whitespace-nowrap ${sessionUrgent ? 'text-red-400' : 'text-white/50'}`}>
+                  <span className="font-mono">{sessionLabel}</span>
                   <span className="text-white/25">·</span>
                   <span>PC 1</span>
                 </span>

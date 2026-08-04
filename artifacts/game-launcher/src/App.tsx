@@ -871,140 +871,92 @@ function Launcher() {
             </div>
           </div>
 
-          {/* Ad carousel — 4:5 */}
-          <div className="relative w-full rounded-2xl overflow-hidden border border-white/10 shadow-xl shrink-0" style={{ aspectRatio: '4/5' }}>
-            <AnimatePresence mode="wait">
-              {SPONSORED_ADS.map((ad, i) => i === activeAdIdx && (
-                <motion.div
-                  key={ad.id}
-                  initial={{ opacity: 0, scale: 1.04 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.97 }}
-                  transition={{ duration: 0.5, ease: 'easeInOut' }}
-                  className="absolute inset-0"
-                >
-                  <img
-                    src={ad.imageUrl}
-                    alt={ad.title}
-                    className="w-full h-full object-cover bg-[#1a1c22]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/10" />
-                  <div className="absolute top-3 left-3">
-                    <span className="bg-white/15 backdrop-blur-md border border-white/20 text-white/70 text-[9px] font-semibold uppercase tracking-widest px-2 py-1 rounded-full">
-                      Sponsored
-                    </span>
-                  </div>
-                  <div className={`absolute top-3 right-3 w-8 h-8 rounded-full ${ad.badgeColor} backdrop-blur-md border border-white/20 flex items-center justify-center`}>
-                    <span className="text-white text-[9px] font-black tracking-tight">{ad.brand}</span>
-                  </div>
-                  <div className="absolute bottom-0 left-0 right-0 p-4">
-                    <p className="text-white/50 text-[10px] uppercase tracking-widest mb-1">{ad.eyebrow}</p>
-                    <h3 className="text-white text-[17px] font-bold leading-tight mb-1">{ad.title}</h3>
-                    <p className="text-white/60 text-[11px] leading-snug mb-3">{ad.desc}</p>
-                    <div className="flex items-center justify-between">
-                      <span className="text-white font-semibold text-[15px]">{ad.price}</span>
-                      <button className="bg-white text-black text-[11px] font-bold px-4 py-1.5 rounded-full hover:bg-white/90 transition-colors active:scale-95">
-                        {ad.cta}
-                      </button>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-            {/* Dot indicators */}
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
-              {SPONSORED_ADS.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setActiveAdIdx(i)}
-                  className={`rounded-full transition-all duration-300 ${i === activeAdIdx ? 'w-4 h-1.5 bg-white' : 'w-1.5 h-1.5 bg-white/40 hover:bg-white/70'}`}
-                />
-              ))}
-            </div>
-          </div>
+          {/* Content row: game list left + ad carousel right */}
+          <div className="flex-1 flex gap-3 min-h-0">
 
-          {/* Game list */}
-          <div className="flex-1 flex flex-col gap-3 overflow-y-auto pr-2 no-scrollbar pb-4">
-            {SIDEBAR_GAMES.map((game, idx) => (
-              <React.Fragment key={game.id}>
+            {/* Game list — 1:1 square buttons, scrollable */}
+            <div className="flex-1 min-w-0 flex flex-col gap-2 overflow-y-auto no-scrollbar pb-2">
+              {SIDEBAR_GAMES.map(game => (
                 <button
+                  key={game.id}
                   onClick={() => handleSelect(game)}
-                  className={`group flex items-center gap-4 p-3 rounded-2xl transition-all duration-300 text-left border ${
+                  className={`group relative w-full rounded-xl overflow-hidden shrink-0 border transition-all duration-200 ${
                     activeGame.id === game.id
-                      ? 'bg-white/10 border-white/20 shadow-[0_4px_20px_rgba(0,0,0,0.5)] scale-[1.02]'
-                      : 'bg-[#0d0f14]/80 backdrop-blur-md border-white/5 hover:bg-white/5'
+                      ? 'border-white/30 ring-1 ring-white/20 scale-[0.98]'
+                      : 'border-white/8 hover:border-white/20'
                   }`}
+                  style={{ aspectRatio: '1/1' }}
                 >
                   <img
                     src={game.coverUrl}
-                    className="w-[52px] h-[52px] rounded-xl object-cover shadow-md group-hover:shadow-xl transition-shadow shrink-0"
                     alt={game.title}
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                     onError={(e) => { (e.currentTarget as HTMLImageElement).src = game.heroUrl; }}
                   />
-                  <div className="flex-1 overflow-hidden">
-                    <div className="mb-1.5">
-                      <span className={`inline-flex px-2 py-0.5 rounded-[6px] text-[10px] font-bold uppercase tracking-wider border leading-none ${getBadgeStyle(game.badge)}`}>
-                        {game.badge}
-                      </span>
-                    </div>
-                    <h3 className={`font-sans font-medium text-[15px] truncate transition-colors ${activeGame.id === game.id ? 'text-white' : 'text-white/80 group-hover:text-white'}`}>
-                      {game.title}
-                    </h3>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+                  <div className="absolute bottom-0 left-0 right-0 p-2">
+                    <span className={`inline-flex px-1.5 py-0.5 rounded-[4px] text-[8px] font-bold uppercase tracking-wider border leading-none mb-1 ${getBadgeStyle(game.badge)}`}>
+                      {game.badge}
+                    </span>
+                    <p className="text-white text-[10px] font-semibold leading-tight truncate">{game.title}</p>
                   </div>
                 </button>
+              ))}
+              <button
+                onClick={() => setShowDiscover(true)}
+                className="shrink-0 w-full h-9 rounded-xl border border-white/10 bg-[#0d0f14]/60 text-white/60 hover:text-white hover:bg-white/10 transition-colors flex items-center justify-center text-[10px] font-medium gap-1"
+              >
+                MORE <ChevronRight className="w-3 h-3" />
+              </button>
+            </div>
 
-                {/* Sponsored / demo ad cards */}
-                {SPONSORED_ADS.filter(ad => ad.afterIdx === idx).map(ad => (
-                  <div
+            {/* Ad carousel — 4:5, fixed width */}
+            <div className="relative w-[130px] shrink-0 rounded-2xl overflow-hidden border border-white/10 shadow-xl self-start" style={{ aspectRatio: '4/5' }}>
+              <AnimatePresence mode="wait">
+                {SPONSORED_ADS.map((ad, i) => i === activeAdIdx && (
+                  <motion.div
                     key={ad.id}
-                    className="relative w-full rounded-2xl overflow-hidden border border-white/10 shadow-xl cursor-pointer group"
-                    style={{ aspectRatio: '4/5' }}
+                    initial={{ opacity: 0, scale: 1.04 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.97 }}
+                    transition={{ duration: 0.5, ease: 'easeInOut' }}
+                    className="absolute inset-0"
                   >
-                    {/* Background product/poster image */}
-                    <img
-                      src={ad.imageUrl}
-                      alt={ad.title}
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 bg-[#1a1c22]"
-                      onError={(e) => { (e.currentTarget as HTMLImageElement).style.opacity = '0'; }}
-                    />
-                    {/* Dark gradient overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10" />
-
-                    {/* Sponsored badge — top left */}
-                    <div className="absolute top-3 left-3 flex items-center gap-1.5">
-                      <span className="bg-white/15 backdrop-blur-md border border-white/20 text-white/70 text-[9px] font-semibold uppercase tracking-widest px-2 py-1 rounded-full">
-                        Sponsored
+                    <img src={ad.imageUrl} alt={ad.title} className="w-full h-full object-cover bg-[#1a1c22]" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/10" />
+                    <div className="absolute top-2 left-2">
+                      <span className="bg-white/15 backdrop-blur-md border border-white/20 text-white/70 text-[7px] font-semibold uppercase tracking-widest px-1.5 py-0.5 rounded-full">
+                        Ad
                       </span>
                     </div>
-
-                    {/* Brand logo area — top right */}
-                    <div className={`absolute top-3 right-3 w-8 h-8 rounded-full ${ad.badgeColor} backdrop-blur-md border border-white/20 flex items-center justify-center`}>
-                      <span className="text-white text-[9px] font-black tracking-tight">{ad.brand}</span>
+                    <div className={`absolute top-2 right-2 w-6 h-6 rounded-full ${ad.badgeColor} backdrop-blur-md border border-white/20 flex items-center justify-center`}>
+                      <span className="text-white text-[7px] font-black tracking-tight">{ad.brand}</span>
                     </div>
-
-                    {/* Bottom content */}
-                    <div className="absolute bottom-0 left-0 right-0 p-4">
-                      <p className="text-white/50 text-[10px] uppercase tracking-widest mb-1">{ad.eyebrow}</p>
-                      <h3 className="text-white text-[17px] font-bold leading-tight mb-1">{ad.title}</h3>
-                      <p className="text-white/60 text-[11px] leading-snug mb-3">{ad.desc}</p>
+                    <div className="absolute bottom-0 left-0 right-0 p-2.5">
+                      <p className="text-white/50 text-[8px] uppercase tracking-wider mb-0.5">{ad.eyebrow}</p>
+                      <h3 className="text-white text-[11px] font-bold leading-tight mb-1">{ad.title}</h3>
                       <div className="flex items-center justify-between">
-                        <span className="text-white font-semibold text-[15px]">{ad.price}</span>
-                        <button className="bg-white text-black text-[11px] font-bold px-4 py-1.5 rounded-full hover:bg-white/90 transition-colors active:scale-95">
+                        <span className="text-white font-semibold text-[10px]">{ad.price}</span>
+                        <button className="bg-white text-black text-[8px] font-bold px-2 py-1 rounded-full hover:bg-white/90 transition-colors">
                           {ad.cta}
                         </button>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 ))}
-              </React.Fragment>
-            ))}
+              </AnimatePresence>
+              {/* Dot indicators */}
+              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1 z-10">
+                {SPONSORED_ADS.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActiveAdIdx(i)}
+                    className={`rounded-full transition-all duration-300 ${i === activeAdIdx ? 'w-3 h-1 bg-white' : 'w-1 h-1 bg-white/40 hover:bg-white/70'}`}
+                  />
+                ))}
+              </div>
+            </div>
 
-            <button
-              onClick={() => setShowDiscover(true)}
-              className="mt-2 w-full h-14 rounded-2xl border border-white/10 bg-[#0d0f14]/60 backdrop-blur-md text-white/70 hover:text-white hover:bg-white/10 transition-colors flex items-center justify-center text-sm font-medium group"
-            >
-              DISCOVER MORE <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-0.5 transition-transform" />
-            </button>
           </div>
         </div>
 

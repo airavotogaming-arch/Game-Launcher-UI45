@@ -875,7 +875,7 @@ function Launcher() {
           <div className="flex-1 flex gap-3 min-h-0">
 
             {/* Game list — 1:1 square buttons, scrollable */}
-            <div className="flex-1 min-w-0 flex flex-col gap-2 overflow-y-auto no-scrollbar pb-2">
+            <div className="w-[108px] shrink-0 flex flex-col gap-2 overflow-y-auto no-scrollbar pb-2">
               {SIDEBAR_GAMES.map(game => (
                 <button
                   key={game.id}

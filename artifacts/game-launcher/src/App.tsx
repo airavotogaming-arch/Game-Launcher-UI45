@@ -888,7 +888,8 @@ function Launcher() {
                     <img
                       src={ad.imageUrl}
                       alt={ad.title}
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 bg-[#1a1c22]"
+                      onError={(e) => { (e.currentTarget as HTMLImageElement).style.opacity = '0'; }}
                     />
                     {/* Dark gradient overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10" />
@@ -972,7 +973,7 @@ function Launcher() {
           <GamesPage
             key="games"
             onBack={() => setActivePage('home')}
-            onSelectGame={(game) => { handleSelect(game); setActivePage('home'); }}
+            onSelectGame={(game) => { handleSelect(GAMES.find(g => g.id === game.id) ?? GAMES[0]); setActivePage('home'); }}
             onNavigate={setActivePage}
           />
         )}

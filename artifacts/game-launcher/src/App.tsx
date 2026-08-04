@@ -809,14 +809,12 @@ function Launcher() {
 
           {/* Game list */}
           <div className="flex-1 flex flex-col gap-3 overflow-y-auto pr-2 no-scrollbar pb-4">
-            {SIDEBAR_GAMES.map(game => {
-              const isActive = activeGame.id === game.id;
-              return (
+            {SIDEBAR_GAMES.map((game, idx) => (
+              <React.Fragment key={game.id}>
                 <button
-                  key={game.id}
                   onClick={() => handleSelect(game)}
                   className={`group flex items-center gap-4 p-3 rounded-2xl transition-all duration-300 text-left border ${
-                    isActive
+                    activeGame.id === game.id
                       ? 'bg-white/10 border-white/20 shadow-[0_4px_20px_rgba(0,0,0,0.5)] scale-[1.02]'
                       : 'bg-[#0d0f14]/80 backdrop-blur-md border-white/5 hover:bg-white/5'
                   }`}
@@ -833,13 +831,55 @@ function Launcher() {
                         {game.badge}
                       </span>
                     </div>
-                    <h3 className={`font-sans font-medium text-[15px] truncate transition-colors ${isActive ? 'text-white' : 'text-white/80 group-hover:text-white'}`}>
+                    <h3 className={`font-sans font-medium text-[15px] truncate transition-colors ${activeGame.id === game.id ? 'text-white' : 'text-white/80 group-hover:text-white'}`}>
                       {game.title}
                     </h3>
                   </div>
                 </button>
-              );
-            })}
+
+                {/* Sponsored card after 3rd game */}
+                {idx === 2 && (
+                  <div className="relative w-full rounded-2xl overflow-hidden border border-white/10 shadow-xl cursor-pointer group"
+                    style={{ aspectRatio: '4/5' }}>
+                    {/* Background product image */}
+                    <img
+                      src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80"
+                      alt="Sony WH-1000XM5"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    {/* Dark gradient overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10" />
+
+                    {/* Sponsored badge — top left */}
+                    <div className="absolute top-3 left-3 flex items-center gap-1.5">
+                      <span className="bg-white/15 backdrop-blur-md border border-white/20 text-white/70 text-[9px] font-semibold uppercase tracking-widest px-2 py-1 rounded-full">
+                        Sponsored
+                      </span>
+                    </div>
+
+                    {/* Brand logo area — top right */}
+                    <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center">
+                      <span className="text-white text-[9px] font-black tracking-tight">SONY</span>
+                    </div>
+
+                    {/* Bottom content */}
+                    <div className="absolute bottom-0 left-0 right-0 p-4">
+                      <p className="text-white/50 text-[10px] uppercase tracking-widest mb-1">New Launch</p>
+                      <h3 className="text-white text-[17px] font-bold leading-tight mb-1">WH-1000XM5</h3>
+                      <p className="text-white/60 text-[11px] leading-snug mb-3">
+                        Industry-leading noise cancellation. 30-hr battery. Your world, your sound.
+                      </p>
+                      <div className="flex items-center justify-between">
+                        <span className="text-white font-semibold text-[15px]">₹29,990</span>
+                        <button className="bg-white text-black text-[11px] font-bold px-4 py-1.5 rounded-full hover:bg-white/90 transition-colors active:scale-95">
+                          Shop Now
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </React.Fragment>
+            ))}
 
             <button
               onClick={() => setShowDiscover(true)}

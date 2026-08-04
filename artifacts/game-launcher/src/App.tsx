@@ -1008,38 +1008,6 @@ function Launcher() {
           </div>
         </div>
 
-        {/* FAR RIGHT SIDEBAR (Friends) */}
-        <div className="w-12 h-full flex flex-col z-30 shrink-0">
-          <div className="h-12 flex items-center justify-center mb-6 shrink-0">
-            <button className="w-10 h-10 rounded-full flex items-center justify-center text-white/50 hover:text-white hover:bg-white/5 transition-colors">
-              <Users className="w-5 h-5" />
-            </button>
-          </div>
-          <div className="bg-[#0d0f14]/80 backdrop-blur-xl border border-white/10 rounded-full w-12 py-4 flex flex-col items-center gap-4 shadow-xl">
-            {FRIENDS.map(friend => (
-              <Tooltip key={friend.name}>
-                <TooltipTrigger asChild>
-                  <div className="relative cursor-pointer group">
-                    <div
-                      className="w-9 h-9 rounded-full flex items-center justify-center text-white text-[13px] font-bold shadow-sm group-hover:ring-2 ring-white/50 transition-all shrink-0"
-                      style={{ backgroundColor: friend.avatarColor }}
-                    >
-                      {friend.name.charAt(0)}
-                    </div>
-                    <div className={`absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-black z-10 ${
-                      friend.status === 'online' ? 'bg-emerald-500' :
-                      friend.status === 'away' ? 'bg-amber-500' : 'bg-gray-500'
-                    }`} />
-                  </div>
-                </TooltipTrigger>
-                <TooltipContent side="left" sideOffset={12} className="bg-black/90 border-white/10 text-white rounded-xl py-2 px-3">
-                  <p className="font-semibold text-sm">{friend.name}</p>
-                  {friend.game && <p className="text-xs text-white/70 mt-0.5">Playing <span className="text-white">{friend.game}</span></p>}
-                </TooltipContent>
-              </Tooltip>
-            ))}
-          </div>
-        </div>
 
       </div>
 

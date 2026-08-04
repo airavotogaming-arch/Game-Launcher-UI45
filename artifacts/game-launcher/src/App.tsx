@@ -648,6 +648,12 @@ function Launcher() {
   })();
   const sessionUrgent = sessionSecsLeft <= 300; // last 5 min
 
+  const [activeAdIdx, setActiveAdIdx] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setActiveAdIdx(i => (i + 1) % SPONSORED_ADS.length), 3500);
+    return () => clearInterval(id);
+  }, []);
+
   const handlePlay = () => {
     toast({ title: "Launching game...", description: `Starting ${activeGame.title}. Please wait.` });
   };
@@ -862,6 +868,58 @@ function Launcher() {
                 </span>
               </div>
               <ChevronDown className="w-3.5 h-3.5 text-white/40 shrink-0" />
+            </div>
+          </div>
+
+          {/* Ad carousel — 4:5 */}
+          <div className="relative w-full rounded-2xl overflow-hidden border border-white/10 shadow-xl shrink-0" style={{ aspectRatio: '4/5' }}>
+            <AnimatePresence mode="wait">
+              {SPONSORED_ADS.map((ad, i) => i === activeAdIdx && (
+                <motion.div
+                  key={ad.id}
+                  initial={{ opacity: 0, scale: 1.04 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  transition={{ duration: 0.5, ease: 'easeInOut' }}
+                  className="absolute inset-0"
+                >
+                  <img
+                    src={ad.imageUrl}
+                    alt={ad.title}
+                    className="w-full h-full object-cover bg-[#1a1c22]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/10" />
+                  <div className="absolute top-3 left-3">
+                    <span className="bg-white/15 backdrop-blur-md border border-white/20 text-white/70 text-[9px] font-semibold uppercase tracking-widest px-2 py-1 rounded-full">
+                      Sponsored
+                    </span>
+                  </div>
+                  <div className={`absolute top-3 right-3 w-8 h-8 rounded-full ${ad.badgeColor} backdrop-blur-md border border-white/20 flex items-center justify-center`}>
+                    <span className="text-white text-[9px] font-black tracking-tight">{ad.brand}</span>
+                  </div>
+                  <div className="absolute bottom-0 left-0 right-0 p-4">
+                    <p className="text-white/50 text-[10px] uppercase tracking-widest mb-1">{ad.eyebrow}</p>
+                    <h3 className="text-white text-[17px] font-bold leading-tight mb-1">{ad.title}</h3>
+                    <p className="text-white/60 text-[11px] leading-snug mb-3">{ad.desc}</p>
+                    <div className="flex items-center justify-between">
+                      <span className="text-white font-semibold text-[15px]">{ad.price}</span>
+                      <button className="bg-white text-black text-[11px] font-bold px-4 py-1.5 rounded-full hover:bg-white/90 transition-colors active:scale-95">
+                        {ad.cta}
+                      </button>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+            {/* Dot indicators */}
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
+              {SPONSORED_ADS.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setActiveAdIdx(i)}
+                  className={`rounded-full transition-all duration-300 ${i === activeAdIdx ? 'w-4 h-1.5 bg-white' : 'w-1.5 h-1.5 bg-white/40 hover:bg-white/70'}`}
+                />
+              ))}
             </div>
           </div>
 

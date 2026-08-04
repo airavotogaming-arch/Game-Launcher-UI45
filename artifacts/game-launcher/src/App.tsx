@@ -178,6 +178,46 @@ const GAMES = [
 const SIDEBAR_GAMES = GAMES.slice(0, 6);
 const PINNED_GAMES = GAMES.slice(0, 4);
 
+// --- DEMO SPONSORED ADS (fake, placeholder content) ---
+const SPONSORED_ADS = [
+  {
+    id: 'ad-sony',
+    afterIdx: 2,
+    brand: 'SONY',
+    badgeColor: 'bg-white/10',
+    imageUrl: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80',
+    eyebrow: 'New Launch',
+    title: 'WH-1000XM5',
+    desc: 'Industry-leading noise cancellation. 30-hr battery. Your world, your sound.',
+    price: '₹29,990',
+    cta: 'Shop Now',
+  },
+  {
+    id: 'ad-bookmyshow',
+    afterIdx: 4,
+    brand: 'BMS',
+    badgeColor: 'bg-red-500/20',
+    imageUrl: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&q=80',
+    eyebrow: 'In Cinemas Friday',
+    title: 'Dune: Awakening',
+    desc: 'Book your tickets now before the show sells out. Available in IMAX & 4DX.',
+    price: 'From ₹180',
+    cta: 'Book Now',
+  },
+  {
+    id: 'ad-phone',
+    afterIdx: 5,
+    brand: 'NOVA',
+    badgeColor: 'bg-blue-500/20',
+    imageUrl: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80',
+    eyebrow: 'Just Dropped',
+    title: 'Nova X12 Pro',
+    desc: 'Titanium build. 200MP camera. The fastest chip we\'ve ever shipped.',
+    price: '₹64,999',
+    cta: 'Pre-order',
+  },
+];
+
 const FRIENDS = [
   { name: "Alex M.", status: "online", game: "Elden Ring", avatarColor: "#e74c3c" },
   { name: "Jordan", status: "online", game: "Cyberpunk 2077", avatarColor: "#3498db" },
@@ -837,14 +877,17 @@ function Launcher() {
                   </div>
                 </button>
 
-                {/* Sponsored card after 3rd game */}
-                {idx === 2 && (
-                  <div className="relative w-full rounded-2xl overflow-hidden border border-white/10 shadow-xl cursor-pointer group"
-                    style={{ aspectRatio: '4/5' }}>
-                    {/* Background product image */}
+                {/* Sponsored / demo ad cards */}
+                {SPONSORED_ADS.filter(ad => ad.afterIdx === idx).map(ad => (
+                  <div
+                    key={ad.id}
+                    className="relative w-full rounded-2xl overflow-hidden border border-white/10 shadow-xl cursor-pointer group"
+                    style={{ aspectRatio: '4/5' }}
+                  >
+                    {/* Background product/poster image */}
                     <img
-                      src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80"
-                      alt="Sony WH-1000XM5"
+                      src={ad.imageUrl}
+                      alt={ad.title}
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     {/* Dark gradient overlay */}
@@ -858,26 +901,24 @@ function Launcher() {
                     </div>
 
                     {/* Brand logo area — top right */}
-                    <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center">
-                      <span className="text-white text-[9px] font-black tracking-tight">SONY</span>
+                    <div className={`absolute top-3 right-3 w-8 h-8 rounded-full ${ad.badgeColor} backdrop-blur-md border border-white/20 flex items-center justify-center`}>
+                      <span className="text-white text-[9px] font-black tracking-tight">{ad.brand}</span>
                     </div>
 
                     {/* Bottom content */}
                     <div className="absolute bottom-0 left-0 right-0 p-4">
-                      <p className="text-white/50 text-[10px] uppercase tracking-widest mb-1">New Launch</p>
-                      <h3 className="text-white text-[17px] font-bold leading-tight mb-1">WH-1000XM5</h3>
-                      <p className="text-white/60 text-[11px] leading-snug mb-3">
-                        Industry-leading noise cancellation. 30-hr battery. Your world, your sound.
-                      </p>
+                      <p className="text-white/50 text-[10px] uppercase tracking-widest mb-1">{ad.eyebrow}</p>
+                      <h3 className="text-white text-[17px] font-bold leading-tight mb-1">{ad.title}</h3>
+                      <p className="text-white/60 text-[11px] leading-snug mb-3">{ad.desc}</p>
                       <div className="flex items-center justify-between">
-                        <span className="text-white font-semibold text-[15px]">₹29,990</span>
+                        <span className="text-white font-semibold text-[15px]">{ad.price}</span>
                         <button className="bg-white text-black text-[11px] font-bold px-4 py-1.5 rounded-full hover:bg-white/90 transition-colors active:scale-95">
-                          Shop Now
+                          {ad.cta}
                         </button>
                       </div>
                     </div>
                   </div>
-                )}
+                ))}
               </React.Fragment>
             ))}
 

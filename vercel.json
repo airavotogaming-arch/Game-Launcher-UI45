@@ -1,5 +1,5 @@
 {
-  "buildCommand": "pnpm install --frozen-lockfile && pnpm --filter @workspace/game-launcher run build",
+  "buildCommand": "pnpm install --frozen-lockfile && pnpm --filter @workspace/api-server run build && pnpm --filter @workspace/game-launcher run build",
   "outputDirectory": "artifacts/game-launcher/dist/public",
   "installCommand": "pnpm install --frozen-lockfile",
   "framework": null,
@@ -7,6 +7,11 @@
     "env": {
       "BASE_PATH": "/",
       "PORT": "3000"
+    }
+  },
+  "functions": {
+    "api/index.mjs": {
+      "includeFiles": "artifacts/api-server/dist/**"
     }
   },
   "rewrites": [

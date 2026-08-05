@@ -9,13 +9,14 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import app from "../artifacts/api-server/src/app";
 
-export default function handler(
-  req: IncomingMessage,
-  res: ServerResponse,
-): void {
-  // Ensure Express sees the /api prefix regardless of how Vercel sets req.url.
+// Express.Application implements http.RequestListener but Vercel's TS
+// compiler doesn't always resolve the call signature through the type
+// hierarchy.  The cast is safe — Express is a valid Node.js HTTP handler.
+type HttpHandler = (req: IncomingMessage, res: ServerResponse) => void;
+
+export default function handler(req: IncomingMessage, res: ServerResponse): void {
   if (req.url && !req.url.startsWith("/api")) {
     req.url = `/api${req.url}`;
   }
-  app(req, res);
+  (app as unknown as HttpHandler)(req, res);
 }

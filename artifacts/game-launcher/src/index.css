@@ -1244,3 +1244,27 @@ html {
 *::-webkit-scrollbar-corner {
   background: transparent;
 }
+
+
+/* Portrait poster fit: the demo artwork is 529x578, so keep its full frame visible. */
+@layer components {
+  .tournament-card {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: auto;
+  }
+  .tournament-card__inner {
+    min-height: 0;
+  }
+  .tournament-card__media {
+    height: auto;
+    aspect-ratio: 529 / 578;
+  }
+  .tournament-card__media img {
+    object-fit: cover;
+    object-position: center;
+  }
+  .tournament-card__content {
+    min-height: 112px;
+  }
+}

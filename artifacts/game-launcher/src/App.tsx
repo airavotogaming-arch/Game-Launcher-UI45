@@ -16,7 +16,7 @@ import {
   UtensilsCrossed, AppWindow, Trophy, Sparkles, Newspaper,
   Monitor, Volume2, Wifi, WifiOff, HardDrive, Sliders, Cpu, Keyboard,
   BatteryMedium, Signal, Bluetooth, RefreshCw, ExternalLink, Download, VolumeX, Globe, AlertTriangle, LoaderCircle,
-  Image as ImageIcon, Video, QrCode, ArrowLeft
+  Image as ImageIcon, Video, QrCode, ArrowLeft, Info
 } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from '@/components/ui/tooltip';
 import { Toaster } from '@/components/ui/toaster';
@@ -797,10 +797,14 @@ function DemoQrPattern({ seed }: { seed: string }) {
 function TournamentCard({ card, onJoin, variant = 'tournament' }: { card: BrowseCard; onJoin: () => void; variant?: 'tournament' | 'news' }) {
   const isNews = variant === 'news';
   const [showQr, setShowQr] = useState(false);
+  const [showInfo, setShowInfo] = useState(false);
   const shareUrl = typeof window === 'undefined' ? '' : `${window.location.origin}${window.location.pathname}?event=${encodeURIComponent(card.title.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''))}`;
   return (
     <article className={`tournament-card group ${isNews ? 'news-card' : ''} ${showQr ? 'is-flipped' : ''}`}>
-      {!isNews && <button type="button" className="tournament-card__qr-toggle" aria-label={showQr ? 'Show tournament details' : 'Show QR code'} title={showQr ? 'Back to event' : 'Scan event link'} onClick={() => setShowQr((value) => !value)}>{showQr ? <ArrowLeft size={17} /> : <QrCode size={17} />}</button>}
+      {!isNews && <div className="tournament-card__controls">
+        <button type="button" className="tournament-card__icon-button" aria-label={showQr ? 'Show tournament image' : 'Show QR code'} title={showQr ? 'Back to event' : 'Scan event link'} onClick={() => { setShowQr((value) => !value); setShowInfo(false); }}>{showQr ? <ArrowLeft size={15} /> : <QrCode size={15} />}</button>
+        <button type="button" className="tournament-card__icon-button" aria-label={showInfo ? 'Hide tournament information' : 'Show tournament information'} title={showInfo ? 'Hide information' : 'Show information'} onClick={() => { setShowInfo((value) => !value); setShowQr(false); }}><Info size={15} /></button>
+      </div>}
       <div className="tournament-card__inner">
         <div className="tournament-card__face tournament-card__front">
         <div className="tournament-card__media">
@@ -817,20 +821,9 @@ function TournamentCard({ card, onJoin, variant = 'tournament' }: { card: Browse
         </div>
 
         <div className="tournament-card__content">
-          <p className="tournament-card__kicker">{isNews ? 'Game intelligence' : 'Community tournament'}</p>
+          <p className="tournament-card__kicker">{isNews ? 'Game intelligence' : 'Tournament'}</p>
           <h3 className="tournament-card__title">{card.title}</h3>
-          <p className="tournament-card__description">{card.description}</p>
-
-          <div className="tournament-card__tags">
-            {(card.tags ?? []).map((tag) => (
-              <span key={tag} className="tournament-card__tag">{tag}</span>
-            ))}
-          </div>
-
-          <div className="tournament-card__meta">
-            <span>{card.meta}</span>
-            <span>Preview slot</span>
-          </div>
+          {showInfo && <div className="tournament-card__info-panel"><p>{card.description}</p><div>{(card.tags ?? []).slice(0, 3).join(' · ') || card.meta}</div></div>}
 
           <button type="button" onClick={onJoin} className="tournament-card__button">
             <span>{card.cta ?? 'View event'}</span>

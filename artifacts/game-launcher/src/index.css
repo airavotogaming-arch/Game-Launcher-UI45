@@ -1207,3 +1207,40 @@
   .tournament-card__button { min-height: 34px; margin-top: 11px; border: 1px solid #e7eee9; border-radius: 3px; background: #e7eee9; padding: 0 11px; color: #101612; font-size: 9px; letter-spacing: .13em; box-shadow: none; }
   .tournament-card__button:hover { background: #fff; box-shadow: none; transform: none; }
 }
+
+
+/* Minimal launcher scrollbars: thin, quiet, and consistent across every scrollable surface. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #4b5362 transparent;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #4b5362 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #4b5362;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #737d8e;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}

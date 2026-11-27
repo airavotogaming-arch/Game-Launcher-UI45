@@ -947,7 +947,8 @@ function BrowseOverlayModal({ mode, onClose, tournamentCards, tournamentLoading,
         { title: 'Landscape promo added', eyebrow: 'NOV 18, 2026 · SAMPLE', description: 'Added a separate featured campaign image in 1080 × 566 format.', filter: 'Ads', tone: 'from-pink-400/30 via-purple-500/15 to-slate-950' },
         { title: 'Session stability improvements', eyebrow: 'NOV 17, 2026 · SAMPLE', description: 'Improved app launch feedback and kiosk session status handling.', filter: 'Stability', tone: 'from-cyan-400/30 via-blue-500/15 to-slate-950' },
       ];
-  const cards: BrowseCard[] = isTournament ? (tournamentError ? sampleTournamentCards : tournamentCards) : sampleTournamentCards;
+  const usingTournamentDemo = isTournament && tournamentCards.length === 0;
+  const cards: BrowseCard[] = isTournament ? (usingTournamentDemo ? sampleTournamentCards : tournamentCards) : sampleTournamentCards;
   const visibleCards = activeFilter === 'All' ? cards : cards.filter((card) => card.filter === activeFilter);
   const downloadDemoLog = () => {
     const contents = [
@@ -1012,7 +1013,7 @@ function BrowseOverlayModal({ mode, onClose, tournamentCards, tournamentLoading,
               {filter}
             </button>
           ))}
-          <span className={`${isUpdateLogs ? '' : 'ml-auto'} text-[10px] uppercase tracking-[.18em] text-white/30`}>{isUpdateLogs ? 'Default fake data · sample only' : isNews ? 'Fake newsroom · sample only' : 'Live tournament feed'}</span>
+          <span className={`${isUpdateLogs ? '' : 'ml-auto'} text-[10px] uppercase tracking-[.18em] text-white/30`}>{isUpdateLogs ? 'Default fake data · sample only' : isNews ? 'Fake newsroom · sample only' : usingTournamentDemo ? 'Demo tournaments · waiting for live feed' : 'Live tournament feed'}</span>
           {isUpdateLogs && (
             <button
               type="button"
